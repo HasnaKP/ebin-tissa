@@ -1,4 +1,4 @@
-/* Ebin & Tissa – wedding invitation (recreation). Plain JS, no dependencies. */
+/* James & Amelia – wedding invitation. Plain JS, no dependencies. */
 (function () {
   'use strict';
 
@@ -6,44 +6,26 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var IMG = 'https://imagedelivery.net/pXU-KzWtO2cgM-XrR20TQg/';
   var WEDDING_AT = '2026-12-30T11:00:00+05:30';
-  var KEY = 'ebin-tissa:';
+  var KEY = 'james-amelia:';
   var params = new URLSearchParams(location.search);
   var GUEST = (params.get('guest') || '').trim().slice(0, 60);
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- data ---------- */
-  var GALLERY = ['07422b87-8c0d-4e2c-95cb-da0652b03700', 'd8655caf-d8ab-4789-de1a-d19122e50b00',
-    'c40d4acd-e133-49d7-3d39-ffed10ab8000', 'ad8afe33-74be-4463-a089-b8b7ccb21000',
-    'f461c969-f211-4ff1-6790-47532e9d2400', '6a1208fe-a925-4f96-3daa-202147523f00',
-    'eee83e2c-d162-4154-c4bb-8c9dd7420b00', '5cfbbfdc-778f-4be2-a376-21490ca9db00',
-    '6721d49c-7d2c-454d-49ac-7c4646980b00', 'c6669abf-b85f-47f0-d14d-89e55ef29c00',
-    '8f146f7c-990e-4303-a565-6757fd905a00', 'cf273d86-43ca-44d2-43fa-7af0990c4100',
-    '0922dbb0-c3a5-4d3e-8910-e49757702100', 'c050d6c9-e9a3-462d-7153-59eb77dece00',
-    '67b9be05-9198-41d1-0f40-7e1e80965f00'];
+  /* free-licence stock photos from Unsplash (demo only) */
+  var GALLERY = ['1779475501433-69a3a0b310f8', '1591604466107-ec97de577aff', '1606216794079-73f85bbd57d5',
+    '1607190074257-dd4b7af0309f', '1606216794074-735e91aa2c92', '1460978812857-470ed1c77af0',
+    '1465495976277-4387d4b0b4c6', '1519741196428-6a2175fa2557', '1615164825769-b9bbba2906e9',
+    '1720535874037-baa991defb3b', '1614618586684-7afae48a15d3', '1550180390-11f5e76784c8',
+    '1529635004337-98bdc35214a7', '1474867985807-96ca17098cc9', '1758810411894-3c0f092f305f'];
   var PARTY = [
-    { side: 'The Groom’s Side', people: [
-      ['Jobit Abby', 'Sister', '05aefde5-3289-4391-b30b-30bd59e59900'],
-      ['Tom Babu', 'Brother', 'ed274eed-2b24-4300-382a-e30fc9039300'],
-      ['Abby Skaria', 'Brother-in-law', '5357fcf7-dfd4-4f58-ec21-1919f03af300'],
-      ['Ethan Zak Abby', 'Nephew', '556d4f3b-1cc8-4809-2c64-84cfbab28500'],
-      ['Emira Claire Abby', 'Niece', 'e22d943a-f065-4d35-54ee-13e677649000'],
-      ['Mishka Mariam Abby', 'Niece', 'dc67d98d-7184-4333-18fe-aadbe98b0700']] },
-    { side: 'The Bride’s Side', people: [
-      ['Annu Jaison', 'Sister', 'd7677003-402e-4784-53f6-d8ebae448000'],
-      ['Jacob Jaison', 'Brother', '72d0bf13-f37c-41ca-46ae-e428006ba400']] }
+    { side: 'The Groom\u2019s Side', people: [
+      ['Sophia William', 'Sister'], ['Daniel William', 'Brother'], ['Michael Turner', 'Brother-in-law'],
+      ['Ethan Turner', 'Nephew'], ['Emma Turner', 'Niece'], ['Lily Turner', 'Niece']] },
+    { side: 'The Bride\u2019s Side', people: [
+      ['Olivia Grace', 'Sister'], ['Henry Grace', 'Brother']] }
   ];
-  /* wishes already on the original invitation (shown oldest at the bottom, as there) */
-  var SEED_WISHES = [
-    { id: 's1', name: 'Anbu', time: '7 Dec, 5:51 PM', likes: 1, photo: IMG + '2864b80d-8f0e-4893-ac14-fcfb887f9300/w200',
-      msg: 'Two hearts, one beautiful journey! ♥️🤗 Wishing you both endless love, lifelong happiness, and a future filled with beautiful moments. Congratulations, Sir! 💐' },
-    { id: 's2', name: 'Ahasan', time: '7 Dec, 4:20 PM', likes: 2, photo: IMG + '0d92797f-e53c-4540-acfe-b6612865a700/w200',
-      msg: '💍 Congratulations on your Wedding! ❤️\n\nMay Allah bless you both with endless love, happiness, understanding, and togetherness. May your married life be filled with beautiful memories and countless blessings.\n\nWishing you both a lifetime of love and happiness! 💐❤️' },
-    { id: 's3', name: 'Amal', time: '7 Dec, 11:58 AM', likes: 2, photo: '',
-      msg: 'Happy Married Life, Ebi! ❤️ Wishing you both a lifetime of love, happiness, and togetherness. May your new journey be filled with endless beautiful moments. Congratulations, my friend! 💐❤️' },
-    { id: 's4', name: 'Alen', time: '29 Nov, 12:15 AM', likes: 2, photo: '',
-      msg: 'Eda mone soo happy that you are getting married. Wishing you guys nothing but everything wonderfull in life...❤️❤️' }
-  ];
-  var TICKER = ['Ebin', 'Tissa', 'Holy Matrimony · 30 December 2026', 'St. Dominic’s Cathedral', 'Kanjirappally'];
+  var TICKER = ['James', 'Amelia', 'Holy Matrimony · 30 December 2026', 'St. Dominic’s Cathedral', 'Kanjirappally'];
 
   /* ---------- storage (swap this object for a real backend to share across guests) ---------- */
   var Store = {
@@ -95,8 +77,7 @@
     PARTY.forEach(function (g) {
       html += '<div class="side">' + esc(g.side) + '</div><div class="people">';
       g.people.forEach(function (p) {
-        html += '<div class="person"><div class="avatar">' + esc(p[0][0]) +
-          '<img loading="lazy" alt="" src="' + IMG + p[2] + '/w400" onerror="this.remove()"></div>' +
+        html += '<div class="person"><div class="avatar">' + esc(p[0][0]) + '</div>' +
           '<div class="person-name">' + esc(p[0]) + '</div><div class="person-role">' + esc(p[1]) + '</div></div>';
       });
       html += '</div>';
@@ -108,7 +89,7 @@
     var strip = $('#strip'), dots = $('#dots');
     GALLERY.forEach(function (id, i) {
       var f = document.createElement('figure'); f.className = 'polaroid';
-      f.innerHTML = '<div class="pic"><img loading="lazy" alt="Ebin &amp; Tissa" src="' + IMG + id + '/w900"></div><figcaption>Ebin &amp; Tissa ♡</figcaption>';
+      f.innerHTML = '<div class="pic"><img loading="lazy" alt="James &amp; Amelia" src="https://images.unsplash.com/photo-' + id + '?w=700&q=80"></div><figcaption>James &amp; Amelia ♡</figcaption>';
       strip.appendChild(f);
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1));
       b.onclick = function () { strip.scrollTo({ left: f.offsetLeft - (strip.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' }); };
@@ -397,7 +378,7 @@
     var grid = $('#wishGrid');
     var heart = function (on) { return '<svg viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8"><use href="#i-heart"/></svg>'; };
     function render() {
-      var liked = Store.get('liked', {}), all = Store.get('wishes', []).concat(SEED_WISHES.map(function (w) { return Object.assign({}, w, { likes: w.likes + (liked[w.id] ? 1 : 0) }); }));
+      var liked = Store.get('liked', {}), all = Store.get('wishes', []);
       $('#wishCountRow').hidden = !all.length;
       $('#wishCount').textContent = all.length;
       grid.innerHTML = '';
@@ -410,13 +391,11 @@
           '<div class="wish-foot"><button type="button" class="like' + (on ? ' on' : '') + '">' + heart(on) + '<span>' + (w.likes || '') + '</span></button></div>';
         $('.like', c).onclick = function () {
           var list = Store.get('wishes', []), lk = Store.get('liked', {}), item = list.filter(function (x) { return x.id === w.id; })[0];
-          var seedItem = SEED_WISHES.filter(function (x) { return x.id === w.id; })[0];
-          if (!item && !seedItem) return;
+          if (!item) return;
           if (lk[w.id]) delete lk[w.id]; else lk[w.id] = 1;
-          var count;
-          if (item) { item.likes = Math.max(0, (item.likes || 0) + (lk[w.id] ? 1 : -1)); count = item.likes; Store.set('wishes', list); }
-          else count = seedItem.likes + (lk[w.id] ? 1 : 0);
-          Store.set('liked', lk);
+          item.likes = Math.max(0, (item.likes || 0) + (lk[w.id] ? 1 : -1));
+          var count = item.likes;
+          Store.set('wishes', list); Store.set('liked', lk);
           var btn = this, nowOn = !!lk[w.id];
           btn.classList.toggle('on', nowOn); btn.innerHTML = heart(nowOn) + '<span>' + (count || '') + '</span>';
         };
@@ -474,7 +453,7 @@
     function db(cb) {
       if (DB) return cb(DB);
       if (!window.indexedDB) return toast('Video wishes need a newer browser');
-      var r = indexedDB.open('ebin-tissa-videos', 1);
+      var r = indexedDB.open('james-amelia-videos', 1);
       r.onupgradeneeded = function () { r.result.createObjectStore('v', { keyPath: 'id' }); };
       r.onsuccess = function () { DB = r.result; cb(DB); };
       r.onerror = function () { toast('Could not open video storage'); };
@@ -544,7 +523,37 @@
   })();
 
   /* ---------- footer ---------- */
-  $('#cardBtn').addEventListener('click', function () { toast('Saving the card… if it opens instead, press and hold to save.'); });
+  /* the card is drawn on the spot from the invitation's own details */
+  function drawCard() {
+    var W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#f7fbff'); bg.addColorStop(1, '#dfebf7');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(169,128,60,.7)'; g.lineWidth = 2; g.strokeRect(40, 40, W - 80, H - 80);
+    g.strokeStyle = 'rgba(169,128,60,.35)'; g.lineWidth = 1; g.strokeRect(58, 58, W - 116, H - 116);
+    g.strokeStyle = '#a9803c'; g.lineWidth = 3; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(W / 2, 190); g.lineTo(W / 2, 300); g.moveTo(W / 2 - 30, 222); g.lineTo(W / 2 + 30, 222); g.stroke();
+    g.textAlign = 'center';
+    g.fillStyle = '#3c5a7c'; g.font = '500 30px Cinzel, serif'; g.fillText('HOLY MATRIMONY', W / 2, 400);
+    var gold = g.createLinearGradient(0, 480, 0, 860); gold.addColorStop(0, '#b8863e'); gold.addColorStop(.5, '#8a6224'); gold.addColorStop(1, '#6f4d1c');
+    g.fillStyle = gold; g.font = '300 124px "Cormorant Garamond", serif'; g.fillText('JAMES', W / 2, 600);
+    g.font = 'italic 400 64px "Cormorant Garamond", serif'; g.fillText('&', W / 2, 700);
+    g.font = '300 124px "Cormorant Garamond", serif'; g.fillText('AMELIA', W / 2, 840);
+    g.fillStyle = 'rgba(169,128,60,.8)'; g.fillRect(W / 2 - 60, 900, 120, 2);
+    g.fillStyle = '#2b3550'; g.font = 'italic 44px "Cormorant Garamond", serif'; g.fillText('Wednesday \u00b7 30 December 2026', W / 2, 1000);
+    g.font = '500 30px Cinzel, serif'; g.fillText('11:00 AM', W / 2, 1070);
+    g.font = 'italic 38px "Cormorant Garamond", serif'; g.fillText('St. Dominic\u2019s Syro Malabar Catholic Cathedral Church', W / 2, 1150);
+    g.fillText('Kanjirappally', W / 2, 1200);
+    g.fillStyle = '#586380'; g.font = 'italic 34px "Cormorant Garamond", serif'; g.fillText('\u201cWhat God has joined together, let no one separate.\u201d', W / 2, 1330);
+    return c.toDataURL('image/png');
+  }
+  $('#cardBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    var a = document.createElement('a'); a.href = drawCard(); a.download = 'James-and-Amelia-Wedding-Card.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Saving the card\u2026 if it opens instead, press and hold to save.');
+  });
+
   $('#pdfBtn').addEventListener('click', function () {
     $$('.reveal').forEach(function (el) { el.classList.add('in'); });
     toast('Choose “Save as PDF” in the print dialog');
